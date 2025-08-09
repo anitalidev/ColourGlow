@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ColourGlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Italiana&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inria+Sans:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Italiana&display=swap" rel="stylesheet">
+  <style>
+    /* General reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Italiana", serif;
+      background-color: #1a1a1a;
+      color: #f0eae0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+
+    /* Top bar with brand name centered and shadeFinder button on the right */
+    .top-bar {
+      width: 100%;
+      padding: 15px 50px; /* Adds padding to make the divider shorter on both ends */
+      background-color: #1a1a1a; /* Same color as the rest of the page */
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #f0eae0; /* White, thicker divider */
+    }
+    
+
+
+    .top-bar .brand {
+      font-family: 'Italiana', serif; 
+      font-weight: bold;
+      font-size: 3em;
+      color: #f0eae0;
+      text-align: center;
+      flex: 1;
+    }
+
+
+    /* Button styling */
+    .top-bar .feature-button {
+      position: 8px 16px;
+      /*right: 100px; /* Matches padding to keep aligned top: 50%;*/
+      transform: translateY(-50%);
+      padding: 8px 16px;
+      font-size: 1.5em;
+      color: #f0eae0;
+      background-color: #1a1a1a;
+      border: none;
+      border-radius: 5px;
+      text-decoration: none;
+      font-family: 'Inria Sans', serif;
+      transition: background-color 0.3s;
+    }
+
+    .top-bar .feature-button:hover {
+      background-color: #777;
+    }
+
+    /* Main content layout */
+    .content-container {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start; /* Align content to the right */
+      max-width: 1200px;
+      width: 100%;
+      margin-top: 20px;
+      padding: 20px;
+    }
+
+    /* Text section */
+    .text-section {
+      flex: 0.5; /* Smaller space allocation to push image further right */
+      padding-right: 20px;
+      position: relative;
+      z-index: 1; /* Ensure text overlaps the image */
+      margin-right: -700px; /* Increase overlap onto the image */
+    }
+
+    .text-section .caption-text {
+      font-size: 5em; /* Larger font size */
+      line-height: 1.3;
+      color: #f0eae0;
+    }
+
+    /* Image section */
+    .image-section {
+      flex: 0.5; /* Smaller flex value to push it to the right edge */
+      display: flex;
+      justify-content: flex-end; /* Align image to the right */
+      margin-right: 0; /* Remove margin on the right to push it further */
+    }
+
+    .image-section img {
+      width: 100%;
+      max-width: 370px; /* Increase max-width to make image wider */
+      height: 500px;
+      border-radius: 0px;
+      position: relative;
+      z-index: 0;
+    }
+    /* New section styling */
+    .info-section {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      margin-top: 50px;
+      padding: 20px;
+      width: 100%;
+      max-width: 1200px;
+    }
+
+    .column {
+      flex: 1; 
+      height: 200px; /* Make the column taller to create a vertical rectangle */
+      padding: 20px;
+      margin: 10px;
+      background-color: #2a2a2a;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+    }
+
+    .column h2 {
+      font-family: 'Italiana', serif;
+      font-size: 2em;
+      color: #f0eae0;
+      margin-bottom: 10px;
+    }
+
+    .column p {
+      font-family: 'Inria Sans', serif;
+      font-size: 1em;
+      line-height: 1.5;
+      color: #d0d0d0;
+    }
+    .moving-row {
+      overflow: hidden; /* Hide overflow for seamless scroll */
+      width: 100%;
+      padding: 20px 0;
+      background-color: #1a1a1a;
+      margin-top: 20px;
+    }
+
+    .image-track {
+      display: flex;
+      animation: scroll 20s linear infinite; /* Infinite scrolling animation */
+    }
+
+    .image-track img {
+      width: 150px; /* Set image width */
+      height: auto;
+      margin: 0 10px; /* Space between images */
+      border-radius: 10px;
+    }
+
+    /* Keyframes for scrolling animation */
+    @keyframes scroll {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(-50%);
+      }
+    }
+  </style>
+</head>
+<body>
+
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="left">
+      <a href="recolour.html" class="feature-button">recolour</a>
+    </div>
+    <div class="center">
+      <div class="brand">colourGlow</div>
+    </div>
+    <div class="right">
+      <a href="shadefinder.html" class="feature-button">shadeFinder</a>
+    </div>
+  </div>
+
+  </div>
+
+  <!-- Content Container with Text and Image Side by Side -->
+  <div class="content-container">
+    <!-- Text Section -->
+    <div class="text-section">
+      <div class="caption-text">
+        Perfect Blends Made Easy: <br> Light-Driven Colour Blending
+      </div>
+    </div>
+
+    <!-- Image Section -->
+    <div class="image-section">
+      <img src="hand.jpg" alt="Light Blending Image">
+    </div>
+  </div>
+    <!-- New Info Section with Two Columns -->
+    <div class="info-section">
+        <!-- Column for Recolour -->
+        <div class="column">
+          <h2>Recolour</h2>
+          <p>
+            Recolour is designed to help you transform and experiment with new shades that enhance your natural look. Whether you're aiming to complement your skin tone or try a bold new palette, our tool provides tailored recommendations.
+          </p>
+        </div>
+    
+        <!-- Column for ShadeFinder -->
+        <div class="column">
+          <h2>ShadeFinder</h2>
+          <p>
+            Simplify color blending by selecting a base color and light color to get the perfect blend instantly. ColorGlow automates the tedious work of color mixing, freeing digital artists to focus on creativity and detail in their artwork.  
+          </p>
+        </div>
+      </div>
+      <div class="moving-row">
+        <div class="image-track">
+          <img src="image1.jpg" alt="Image 1">
+          <img src="image2.jpg" alt="Image 2">
+          <img src="image3.jpg" alt="Image 3">
+          <img src="image4.jpg" alt="Image 4">
+          <img src="image5.jpg" alt="Image 5">
+          <img src="image6.jpg" alt="Image 6">
+          <img src="image7.jpg" alt="Image 7">
+          <img src="image8.jpg" alt="Image 8">
+          <img src="image9.jpg" alt="Image 9">
+          <!-- Duplicate images to create an endless loop effect -->
+          <img src="image1.jpg" alt="Image 1">
+          <img src="image2.jpg" alt="Image 2">
+          <img src="image3.jpg" alt="Image 3">
+          <img src="image4.jpg" alt="Image 4">
+          <img src="image5.jpg" alt="Image 5">
+          <img src="image6.jpg" alt="Image 6">
+          <img src="image7.jpg" alt="Image 7">
+          <img src="image8.jpg" alt="Image 8">
+          <img src="image9.jpg" alt="Image 9">
+
+        </div>
+      </div>
+    
+    </body>
+    </html>
+
